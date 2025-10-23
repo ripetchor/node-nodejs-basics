@@ -1,20 +1,19 @@
 import { cp } from 'node:fs/promises';
 import path from 'node:path';
 
+import { ERROR_MESSAGE, SUCCESS_MESSAGE } from '../constants.js';
+import { print, throwError } from '../utils.js';
+
 const { dirname } = import.meta;
 
 const copy = async () => {
-  const sourceDir = path.resolve(dirname, 'files');
-  const destDir = path.resolve(dirname, 'files_copy');
+  const source = path.resolve(dirname, 'files');
+  const destination = path.resolve(dirname, 'files_copy');
   const options = { recursive: true, force: false, errorOnExist: true };
 
-  cp(sourceDir, destDir, options).then(
-    () => {
-      console.log('Directory copied successfully');
-    },
-    () => {
-      throw new Error('FS operation failed');
-    }
+  cp(source, destination, options).then(
+    print(SUCCESS_MESSAGE.DIRECTORY_COPIED),
+    throwError(ERROR_MESSAGE.FS_OPERATION_FAILED)
   );
 };
 

@@ -1,6 +1,9 @@
 import { access, rename as fsRename } from 'node:fs/promises';
 import path from 'node:path';
 
+import { ERROR_MESSAGE, SUCCESS_MESSAGE } from '../constants.js';
+import { print, throwError } from '../utils.js';
+
 const { dirname } = import.meta;
 
 const rename = async () => {
@@ -13,16 +16,12 @@ const rename = async () => {
   );
 
   if (newPathExists) {
-    throw new Error('FS operation failed');
+    throwError(ERROR_MESSAGE.FS_OPERATION_FAILED);
   }
 
   fsRename(oldPath, newPath).then(
-    () => {
-      console.log('File renamed successfully');
-    },
-    () => {
-      throw new Error('FS operation failed');
-    }
+    print(SUCCESS_MESSAGE.FILE_RENAMED),
+    throwError(ERROR_MESSAGE.FS_OPERATION_FAILED)
   );
 };
 

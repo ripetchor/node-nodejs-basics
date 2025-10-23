@@ -1,12 +1,10 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const { dirname } = import.meta;
 
 const list = async () => {
-  const readPath = path.resolve(__dirname, 'files');
+  const readPath = path.resolve(dirname, 'files');
 
   readdir(readPath).then(
     (files) => {

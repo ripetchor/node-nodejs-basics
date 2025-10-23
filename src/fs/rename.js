@@ -1,13 +1,11 @@
 import { access, rename as fsRename } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const { dirname } = import.meta;
 
 const rename = async () => {
-  const oldPath = path.resolve(__dirname, 'files', 'wrongFilename.txt');
-  const newPath = path.resolve(__dirname, 'files', 'properFilename.md');
+  const oldPath = path.resolve(dirname, 'files', 'wrongFilename.txt');
+  const newPath = path.resolve(dirname, 'files', 'properFilename.md');
 
   const newPathExists = await access(newPath).then(
     () => true,

@@ -1,15 +1,13 @@
 import { createServer as createServerHttp } from 'node:http';
 import { release, version } from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import './files/c.cjs';
 
 import aJson from './files/a.json' with { type: 'json' };
 import bJson from './files/b.json' with { type: 'json' };
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const { dirname, filename } = import.meta;
 
 const random = Math.random();
 const unknownObject = random > 0.5 ? aJson : bJson;
@@ -20,8 +18,8 @@ console.log(`Release ${release()}`);
 console.log(`Version ${version()}`);
 console.log(`Path segment separator is "${path.sep}"`);
 
-console.log(`Path to current file is ${__filename}`);
-console.log(`Path to current directory is ${__dirname}`);
+console.log(`Path to current file is ${filename}`);
+console.log(`Path to current directory is ${dirname}`);
 
 const myServer = createServerHttp((_, res) => {
   res.end('Request accepted');

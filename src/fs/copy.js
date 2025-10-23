@@ -1,13 +1,11 @@
 import { cp } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const { dirname } = import.meta;
 
 const copy = async () => {
-  const sourceDir = path.resolve(__dirname, 'files');
-  const destDir = path.resolve(__dirname, 'files_copy');
+  const sourceDir = path.resolve(dirname, 'files');
+  const destDir = path.resolve(dirname, 'files_copy');
   const options = { recursive: true, force: false, errorOnExist: true };
 
   cp(sourceDir, destDir, options).then(

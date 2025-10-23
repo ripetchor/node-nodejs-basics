@@ -4,13 +4,14 @@ import path from 'node:path';
 
 import './files/c.cjs';
 
-import aJson from './files/a.json' with { type: 'json' };
-import bJson from './files/b.json' with { type: 'json' };
-
 const { dirname, filename } = import.meta;
 
 const random = Math.random();
-const unknownObject = random > 0.5 ? aJson : bJson;
+
+const unknownObject =
+  random > 0.5
+    ? await import(path.resolve(dirname, 'files', 'a.json'), { with: { type: 'json' } })
+    : await import(path.resolve(dirname, 'files', 'b.json'), { with: { type: 'json' } });
 
 console.log('MOD: ', unknownObject);
 

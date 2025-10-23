@@ -1,12 +1,20 @@
-const path = require('node:path');
-const { release, version } = require('node:os');
-const { createServer: createServerHttp } = require('node:http');
+import { createServer as createServerHttp } from 'node:http';
+import { release, version } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-require('./files/c.cjs');
+import './files/c.cjs';
+
+import aJson from './files/a.json' with { type: 'json' };
+import bJson from './files/b.json' with { type: 'json' };
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const random = Math.random();
+const unknownObject = random > 0.5 ? aJson : bJson;
 
-const unknownObject = random > 0.5 ? require('./files/a.json') : require('./files/b.json');
+console.log('MOD: ', unknownObject);
 
 console.log(`Release ${release()}`);
 console.log(`Version ${version()}`);
@@ -28,7 +36,4 @@ myServer.listen(PORT, () => {
   console.log('To terminate it, use Ctrl+C combination');
 });
 
-module.exports = {
-  unknownObject,
-  myServer,
-};
+export { myServer, unknownObject };
